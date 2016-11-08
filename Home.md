@@ -1,0 +1,20 @@
+JLIFF Schema
+============
+
+Validators
+----------
+
+Suggested list of third-party online JSON Schema validators, please add more:
+
+<http://jsonschemalint.com/#/version/draft-04/markup/json>
+
+<http://json-schema-validator.herokuapp.com>
+
+<http://www.jsonschemavalidator.net>
+
+Work in progress
+----------------
+
+- JLIFF JSON Schema constraints review requested.
+- Perhaps add `"additionalProperties": false` to each JSON object type that is defined to restrict the properties to only those that may appear.
+- More examples with comparable XLIFF 2.0 examples are needed.
