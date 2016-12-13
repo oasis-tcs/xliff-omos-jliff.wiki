@@ -1,10 +1,15 @@
 JLIFF Schema
 ============
 
-Validators
-----------
+Instructions
+------------
 
-Suggested list of third-party online JSON Schema validators, please add more:
+Copy-paste jliff-schema-V.json and one of the JSON examples into an online JSON schema validator, see the suggested list below.
+
+JSON Schema Validators
+----------------------
+
+Suggested list of third-party online JSON Schema validators:
 
 <http://jsonschemalint.com/#/version/draft-04/markup/json>
 
@@ -15,6 +20,6 @@ Suggested list of third-party online JSON Schema validators, please add more:
 Work in progress
 ----------------
 
-- JLIFF JSON Schema constraints review requested.
+- JLIFF JSON Schema constraints review.
 - Perhaps add `"additionalProperties": false` to each JSON object type that is defined to restrict the properties to only those that may appear.
-- More examples with comparable XLIFF 2.0 examples are needed.
+- More examples with comparable XLIFF 2.0 examples would be nice.
