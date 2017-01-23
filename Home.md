@@ -13,7 +13,7 @@ Suggested list of third-party online JSON Schema validators:
 
 <http://jsonschemalint.com/#/version/draft-04/markup/json>
 
-<http://json-schema-validator.herokuapp.com>
+<http://json-schema-validator.herokuapp.com> (based on <https://github.com/daveclayton/json-schema-validator>)
 
 <http://www.jsonschemavalidator.net>
 
