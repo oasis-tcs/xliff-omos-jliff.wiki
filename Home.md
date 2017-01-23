@@ -21,5 +21,6 @@ Work in progress
 ----------------
 
 - JLIFF JSON Schema constraints review.
-- Perhaps add `"additionalProperties": false` to each JSON object type that is defined to restrict the properties to only those that may appear.
+- Perhaps add [`"additionalProperties": false`](http://json-schema.org/latest/json-schema-validation.html#rfc.section.5.18) to each JSON object type that is defined to restrict the properties to only those that may appear.
+- Add default values where necessary using the [`default` schema keyword](http://json-schema.org/latest/json-schema-validation.html#rfc.section.6.2).
 - More examples with comparable XLIFF 2.0 examples would be nice.
