@@ -57,7 +57,7 @@ An equivalent JLIFF representation might be:
             {
                 "category": "subgroup",
                 "meta": [
-                    "breakfast" : "eggs"
+                    { "breakfast" : "eggs" }
                 ]
             }
         ]
