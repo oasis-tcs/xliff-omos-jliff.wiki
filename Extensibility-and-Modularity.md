@@ -52,8 +52,8 @@ An equivalent JLIFF representation might be:
     {
         "category" : "document_xml_attribute",
         "meta": [
-            "version" : "3",
-            "phase": "draft",
+            { "version" : "3" },
+            { "phase": "draft" },
             {
                 "category": "subgroup",
                 "meta": [
