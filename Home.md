@@ -25,3 +25,24 @@ Work in progress
 - Add default values where necessary using the [`default` schema keyword](http://json-schema.org/latest/json-schema-validation.html#rfc.section.6.2).
 - More examples with comparable XLIFF 2.0 examples would be nice.
 - Address the question of modularity and how XLIFF modules and extensibility work in JLIFF (see [[Extensibility-and-Modularity]])
+- Restructure `subunit` to include constraints on `segment` versus `ignorable` subunits: occurrence of `canResegment` property is valid only with `segment: true`. See [note 1](#note1).
+
+Note 1 {#note1}
+------
+
+Reject `canResegment` property when `segment: false` in `subunit` 0.9.2 JLIFF schema:
+
+```{.json}
+    "subunit": {
+      "type": "object",
+      "properties": {
+        "segment": { "type": "boolean", "default": "true" },
+        "canResegment": { "type": "boolean", "default": "false" },
+        "state": { "type": "string", "enum": [ "initial", "translated", "reviewed", "final" ], "default": "initial" },
+        "source": { "$ref": "#/definitions/elements" },
+        "target": { "$ref": "#/definitions/elements" }
+      },
+      "additionalProperties": false,
+      "required": [ "source" ]
+    },
+``` 
