@@ -29,7 +29,7 @@ Work in progress
 
 ### Note 1
 
-Reject `canResegment` property when `segment: false` in `subunit` 0.9.2 JLIFF schema:
+Reject `"canResegment"` property when `"segment": false` (i.e. ignorable) in `subunit` 0.9.2 JLIFF schema:
 
 ```{.json}
 "subunit": {
@@ -76,3 +76,4 @@ by using different property constraints for `"segment": true` (which is the defa
   ]
 },
 ```
+Perhaps consider property `"ignorable": true` instead of an explicit `"segment": false`? Seems more clear in the meaning conveyed.
