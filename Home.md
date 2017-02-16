@@ -27,8 +27,7 @@ Work in progress
 - Address the question of modularity and how XLIFF modules and extensibility work in JLIFF (see [[Extensibility-and-Modularity]])
 - Restructure `subunit` to include constraints on `segment` versus `ignorable` subunits: occurrence of `canResegment` property is valid only with `segment: true`. See [note 1](#note-1).
 
-Note 1
-------
+### Note 1
 
 Reject `canResegment` property when `segment: false` in `subunit` 0.9.2 JLIFF schema:
 
