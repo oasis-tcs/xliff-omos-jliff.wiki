@@ -46,7 +46,7 @@ Reject `"canResegment"` property when `"segment": false` (i.e. ignorable) in `su
 },
 ``` 
 
-by using different property constraints for `"segment": true` (which is the default, when omitted) versus `"segment": false`:
+by using different property constraints for segment versus ignorable. Propose to use `"type"` property with optional `"segment"` value when this subunit is a segment and a required `"ignorable"` value when this subunit is ignorable:
 
 ```{.json}
 "subunit": {
@@ -54,7 +54,7 @@ by using different property constraints for `"segment": true` (which is the defa
   "oneOf": [
     {
       "properties": {
-        "segment": { "type": "boolean", "default": "true", "enum": [ true ] },
+        "type": { "type": "string", "default": "segment", "enum": [ "segment" ] },
         "canResegment": { "type": "boolean" },
         "state": { "type": "string", "enum": [ "initial", "translated", "reviewed", "final" ], "default": "initial" },
         "source": { "$ref": "#/definitions/elements" },
@@ -65,15 +65,15 @@ by using different property constraints for `"segment": true` (which is the defa
     },
     {
       "properties": {
-        "segment": { "type": "boolean", "enum": [ false ] },
+        "type": { "type": "string", "enum": ["ignorable"] },
         "state": { "type": "string", "enum": [ "initial", "translated", "reviewed", "final" ], "default": "initial" },
         "source": { "$ref": "#/definitions/elements" },
         "target": { "$ref": "#/definitions/elements" }
       },
       "additionalProperties": false,
-      "required": [ "segment", "source" ]
+      "required": [ "type", "source" ]
     }
   ]
 },
 ```
-Perhaps consider property `"ignorable": true` instead of an explicit `"segment": false`? Seems more clear in the meaning conveyed.
+See 0.9.3 JLIFF schema and updated examples.
