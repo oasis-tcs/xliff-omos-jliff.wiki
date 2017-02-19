@@ -64,8 +64,37 @@ An equivalent JLIFF representation might be:
     }
 ]
 ```
-
+This can be modeled by the schema:
+```
+"metaData": {
+  "type": "array",
+  "items": { "$ref": "#/definitions/metaGroup" }
+},
+"metaGroup": {
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "appliesTo": { "type": "string", "enum": [ "source", "target", "ignorable" ] },
+    "category": { "type": "string" },
+    "meta": { 
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "patternProperties": { "^.*$": { "type": "string" } },
+            "additionalProperties": false
+          },
+          { "$ref": "#/definitions/metaGroup" }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [ "meta" ]
+},
+```
 **Issues:**
 * This does not address the question of namespaces, which do not have an easy equivalent in JSON.  It folds the `mda` namespace directly into the "root" JLIFF namespace.
-* `id` and `appliesTo` need to be added to the group representation.
 * The data model is not precisely equivalent.  XLIFF 2.0 metadata allows for multiple values for a single `type` value, although the semantics of this are unclear.  In the JLIFF example, only a single value would be allowed, as `type` is handled as a property key.
+* The `metaData` array does not permit an `id`.  XLIFF 2.0 metadata allows for an `id`.
