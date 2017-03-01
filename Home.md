@@ -49,7 +49,6 @@ Reject `"canResegment"` property when subunit is ignorable (i.e. `"type": "ignor
     {
       "properties": {
         "type": { "type": "string", "enum": ["ignorable"] },
-        "state": { "type": "string", "enum": [ "initial", "translated", "reviewed", "final" ], "default": "initial" },
         "source": { "$ref": "#/definitions/elements" },
         "target": { "$ref": "#/definitions/elements" }
       },
