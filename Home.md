@@ -60,3 +60,71 @@ Reject `"canResegment"` property when subunit is ignorable (i.e. `"type": "ignor
 },
 ```
 See 0.9.3 JLIFF schema and updated examples.
+
+### Note 2
+
+To wrap `"srcLang"` and `"trgLang"` in an outer object of `"subunit"`, perhaps we can add these two properties to the `"unit"` object that envelopes `"subunits"`?
+
+```
+{
+    "id": "fl",
+    "version": "1.0",
+    "units": [
+        {
+            "id": "u1",
+            "originalData": {
+                "d1": "[C1/]",
+                "d2": "[C2]",
+                "d3": "[/C2]"
+            },
+            "srcLang": "EN",
+            "trgLang": "FR",
+            "subunits": [
+                {
+                    "type": "segment",
+                    "state": "translated",
+                    "canResegment": false,
+                    "source": [
+                        { "id": "c1", "kind": "ph", "dataRef": "d1" },
+                        { "text": " Hello " }
+                    ],
+                    "target": [
+                        { "id": "c1", "kind": "ph", "dataRef": "d1" },
+                        { "text": " Bonjour " }
+                    ]
+                },
+                {
+                    "type": "ignorable",
+                    "source": [
+                       { "text": ".  " }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```
+
+Schema:
+```
+    "unit": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "canResegment": { "type": "boolean", "default": "false" },
+        "translate": { "type": "boolean", "default": "false" },
+        "srcLang": { "type": "string" },
+        "trgLang": { "type": "string" },
+        "srcDir": { "$ref": "#/definitions/dir" },
+        "trgDir": { "$ref": "#/definitions/dir" },
+        "type": { "$ref": "#/definitions/type" },
+        "notes": { "$ref": "#/definitions/notes" },
+        "subunits": { "$ref": "#/definitions/subunits" },
+        "originalData": { "$ref": "#/definitions/originalData" },
+        "metadata": { "$ref": "#/definitions/metaData" }
+      },
+      "additionalProperties": false,
+      "required": [ "id" ]
+    },
+```
