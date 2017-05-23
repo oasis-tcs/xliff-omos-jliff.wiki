@@ -128,4 +128,4 @@ Schema:
       "required": [ "id" ]
     },
 ```
-See 0.9.4 JLIFF schema and updated examples.
+See 0.9.3 JLIFF schema and updated examples.
