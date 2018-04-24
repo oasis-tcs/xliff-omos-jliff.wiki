@@ -26,7 +26,7 @@ Legend:
       +---<meta>
 ```
 
-A mapping to JSON might look like this:
+A mapping to JSON looks like this:
 * `metadata` - a property on a `file`, `group`, or `unit` object.  Its value is an array of implicit `metaGroup` objects.
 * `metaGroup` - contains a value with the key `category` and an array with the key `meta`.
 * `meta` - An array of key/value pairs, corresponding to individual `<meta>` elements in XLIFF, as well as objects representing nested `metaGroups`.
